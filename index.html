@@ -37,7 +37,7 @@
       "@type": "FAQPage",
       "mainEntity": [
         {"@type": "Question", "name": "What is the price of a car top cover in Pakistan?",
-         "acceptedAnswer": {"@type": "Answer", "text": "The price depends on your car model and the material you choose: Parachute, PVC Cotton or Microfiber. Send your car model on WhatsApp at 0326-5961441 and we will tell you the exact price."}},
+         "acceptedAnswer": {"@type": "Answer", "text": "Parachute covers start from Rs 2,800 and PVC Cotton covers from Rs 3,500. The price depends on your car model and the material. See the full price list on this page, or send your car model on WhatsApp at 0326-5961441."}},
         {"@type": "Question", "name": "Which car top cover is best: Parachute, PVC Cotton or Microfiber?",
          "acceptedAnswer": {"@type": "Answer", "text": "All three are fully waterproof and dustproof, so no water or dust gets inside. Parachute is light and easy to carry, PVC Cotton has a PVC outer layer with soft cotton inside, and Microfiber has a premium soft feel. Choose by your budget and preference."}},
         {"@type": "Question", "name": "Do you deliver all over Pakistan?",
@@ -127,6 +127,23 @@
   #rv-form input:focus,#rv-form textarea:focus{outline:none;border-color:var(--accent)}
   #rv-form textarea{margin-bottom:12px;resize:vertical}
   .rv-ok{color:#22c55e;margin-top:10px;font-size:14px}
+  .pl{max-width:860px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .pl-row{display:grid;grid-template-columns:minmax(0,1fr) 150px 150px;gap:12px;align-items:center;padding:12px 22px;border-top:1px solid var(--line)}
+  .pl-row:nth-child(odd):not(.pl-head){background:rgba(255,255,255,.025)}
+  .pl-head{border-top:0;background:var(--accent);color:var(--bg);font-weight:800;font-size:14px;letter-spacing:1px;text-transform:uppercase;padding:14px 22px}
+  .pl-r{text-align:right}
+  .pl-car{font-weight:600;font-size:17px}
+  .pl-cell{text-align:right}
+  .pl-m{display:none}
+  .pl-price{display:inline-block;min-width:112px;text-align:center;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:800;font-size:18px;color:#fff;transition:border-color .15s,background .15s}
+  .pl-price:hover{border-color:var(--wa);background:rgba(34,197,94,.12)}
+  .pl-pvc{color:var(--accent)}
+  .pl-notes{max-width:860px;margin:18px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+  .pl-note{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;font-size:15px;color:var(--muted)}
+  .pl-note b{color:var(--text)}
+  .pl-foot{text-align:center;color:var(--muted);margin-top:18px;font-size:15px}
+  .pl-foot a{color:var(--wa);font-weight:700}
+  @media (max-width:620px){.pl-head{display:none}.pl-row{grid-template-columns:1fr 1fr;padding:14px 16px}.pl-car{grid-column:1/-1;font-size:17px}.pl-cell{text-align:left}.pl-m{display:block;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}.pl-price{width:100%}}
 </style>
 </head>
 <body>
@@ -135,6 +152,7 @@
   <nav class="wrap" aria-label="Main navigation">
     <a href="#top" class="brand" aria-label="Siddiqui Covers home"><span class="logo" aria-hidden="true">S</span>SIDDIQUI COVERS</a>
     <div class="links">
+      <a href="#prices">Prices</a>
       <a href="#features">Features</a>
       <a href="#materials">Materials</a>
       <a href="#sizes">Sizes</a>
@@ -157,7 +175,7 @@
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
           Order Now on WhatsApp
         </a>
-        <a class="btn btn-ghost" href="#features">See features</a>
+        <a class="btn btn-ghost" href="#prices">See prices</a>
       </div>
       <div class="badges">
         <span class="badge"><b>Waterproof</b> · Rain &amp; wash</span>
@@ -166,6 +184,86 @@
         <span class="badge"><b>Cash on Delivery</b> · Karachi</span>
         <span class="badge"><b>Delivery</b> · All Pakistan</span>
       </div>
+    </div>
+  </section>
+
+  <section id="prices">
+    <div class="wrap">
+      <p class="label">PRICE LIST</p>
+      <h2>Car Top Cover Prices in Pakistan</h2>
+      <p class="lead">Find your car and tap a price to order on WhatsApp. All covers are waterproof and dustproof.</p>
+      <div class="pl" role="table" aria-label="Car top cover price list">
+        <div class="pl-row pl-head" role="row">
+          <div role="columnheader">Car</div>
+          <div role="columnheader" class="pl-r">Parachute</div>
+          <div role="columnheader" class="pl-r">PVC Cotton</div>
+        </div>
+          <div class="pl-row" role="row">
+            <div class="pl-car" role="cell">Mehran, Alto, Wagon R</div>
+            <div class="pl-cell" role="cell"><span class="pl-m">Parachute</span><a class="pl-price" href="https://wa.me/923265961441?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20order%20a%20Parachute%20top%20cover%20for%20my%20Mehran%2C%20Alto%2C%20Wagon%20R%20%28Rs%202%2C800%29.%20My%20car%20model/year%20is%3A%20" target="_blank" rel="noopener" aria-label="Order Parachute cover for Mehran, Alto, Wagon R, Rs 2,800">Rs 2,800</a></div>
+            <div class="pl-cell" role="cell"><span class="pl-m">PVC Cotton</span><a class="pl-price pl-pvc" href="https://wa.me/923265961441?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20order%20a%20PVC%20Cotton%20top%20cover%20for%20my%20Mehran%2C%20Alto%2C%20Wagon%20R%20%28Rs%203%2C500%29.%20My%20car%20model/year%20is%3A%20" target="_blank" rel="noopener" aria-label="Order PVC Cotton cover for Mehran, Alto, Wagon R, Rs 3,500">Rs 3,500</a></div>
+          </div>
+          <div class="pl-row" role="row">
+            <div class="pl-car" role="cell">New Cultus</div>
+            <div class="pl-cell" role="cell"><span class="pl-m">Parachute</span><a class="pl-price" href="https://wa.me/923265961441?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20order%20a%20Parachute%20top%20cover%20for%20my%20New%20Cultus%20%28Rs%202%2C800%29.%20My%20car%20model/year%20is%3A%20" target="_blank" rel="noopener" aria-label="Order Parachute cover for New Cultus, Rs 2,800">Rs 2,800</a></div>
+            <div class="pl-cell" role="cell"><span class="pl-m">PVC Cotton</span><a class="pl-price pl-pvc" href="https://wa.me/923265961441?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20order%20a%20PVC%20Cotton%20top%20cover%20for%20my%20New%20Cultus%20%28Rs%204%2C800%29.%20My%20car%20model/year%20is%3A%20" target="_blank" rel="noopener" aria-label="Order PVC Cotton cover for New Cultus, Rs 4,800">Rs 4,800</a></div>
+          </div>
+          <div class="pl-row" role="row">
+            <div class="pl-car" role="cell">Vitz, Aqua, Swift, City</div>
+            <div class="pl-cell" role="cell"><span class="pl-m">Parachute</span><a class="pl-price" href="https://wa.me/923265961441?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20order%20a%20Parachute%20top%20cover%20for%20my%20Vitz%2C%20Aqua%2C%20Swift%2C%20City%20%28Rs%202%2C800%29.%20My%20car%20model/year%20is%3A%20" target="_blank" rel="noopener" aria-label="Order Parachute cover for Vitz, Aqua, Swift, City, Rs 2,800">Rs 2,800</a></div>
+            <div class="pl-cell" role="cell"><span class="pl-m">PVC Cotton</span><a class="pl-price pl-pvc" href="https://wa.me/923265961441?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20order%20a%20PVC%20Cotton%20top%20cover%20for%20my%20Vitz%2C%20Aqua%2C%20Swift%2C%20City%20%28Rs%204%2C800%29.%20My%20car%20model/year%20is%3A%20" target="_blank" rel="noopener" aria-label="Order PVC Cotton cover for Vitz, Aqua, Swift, City, Rs 4,800">Rs 4,800</a></div>
+          </div>
+          <div class="pl-row" role="row">
+            <div class="pl-car" role="cell">Corolla, Yaris</div>
+            <div class="pl-cell" role="cell"><span class="pl-m">Parachute</span><a class="pl-price" href="https://wa.me/923265961441?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20order%20a%20Parachute%20top%20cover%20for%20my%20Corolla%2C%20Yaris%20%28Rs%203%2C000%29.%20My%20car%20model/year%20is%3A%20" target="_blank" rel="noopener" aria-label="Order Parachute cover for Corolla, Yaris, Rs 3,000">Rs 3,000</a></div>
+            <div class="pl-cell" role="cell"><span class="pl-m">PVC Cotton</span><a class="pl-price pl-pvc" href="https://wa.me/923265961441?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20order%20a%20PVC%20Cotton%20top%20cover%20for%20my%20Corolla%2C%20Yaris%20%28Rs%205%2C000%29.%20My%20car%20model/year%20is%3A%20" target="_blank" rel="noopener" aria-label="Order PVC Cotton cover for Corolla, Yaris, Rs 5,000">Rs 5,000</a></div>
+          </div>
+          <div class="pl-row" role="row">
+            <div class="pl-car" role="cell">Civic</div>
+            <div class="pl-cell" role="cell"><span class="pl-m">Parachute</span><a class="pl-price" href="https://wa.me/923265961441?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20order%20a%20Parachute%20top%20cover%20for%20my%20Civic%20%28Rs%203%2C000%29.%20My%20car%20model/year%20is%3A%20" target="_blank" rel="noopener" aria-label="Order Parachute cover for Civic, Rs 3,000">Rs 3,000</a></div>
+            <div class="pl-cell" role="cell"><span class="pl-m">PVC Cotton</span><a class="pl-price pl-pvc" href="https://wa.me/923265961441?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20order%20a%20PVC%20Cotton%20top%20cover%20for%20my%20Civic%20%28Rs%205%2C000%29.%20My%20car%20model/year%20is%3A%20" target="_blank" rel="noopener" aria-label="Order PVC Cotton cover for Civic, Rs 5,000">Rs 5,000</a></div>
+          </div>
+          <div class="pl-row" role="row">
+            <div class="pl-car" role="cell">New Civic</div>
+            <div class="pl-cell" role="cell"><span class="pl-m">Parachute</span><a class="pl-price" href="https://wa.me/923265961441?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20order%20a%20Parachute%20top%20cover%20for%20my%20New%20Civic%20%28Rs%203%2C000%29.%20My%20car%20model/year%20is%3A%20" target="_blank" rel="noopener" aria-label="Order Parachute cover for New Civic, Rs 3,000">Rs 3,000</a></div>
+            <div class="pl-cell" role="cell"><span class="pl-m">PVC Cotton</span><a class="pl-price pl-pvc" href="https://wa.me/923265961441?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20order%20a%20PVC%20Cotton%20top%20cover%20for%20my%20New%20Civic%20%28Rs%205%2C400%29.%20My%20car%20model/year%20is%3A%20" target="_blank" rel="noopener" aria-label="Order PVC Cotton cover for New Civic, Rs 5,400">Rs 5,400</a></div>
+          </div>
+          <div class="pl-row" role="row">
+            <div class="pl-car" role="cell">Tucson, Vezel</div>
+            <div class="pl-cell" role="cell"><span class="pl-m">Parachute</span><a class="pl-price" href="https://wa.me/923265961441?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20order%20a%20Parachute%20top%20cover%20for%20my%20Tucson%2C%20Vezel%20%28Rs%203%2C200%29.%20My%20car%20model/year%20is%3A%20" target="_blank" rel="noopener" aria-label="Order Parachute cover for Tucson, Vezel, Rs 3,200">Rs 3,200</a></div>
+            <div class="pl-cell" role="cell"><span class="pl-m">PVC Cotton</span><a class="pl-price pl-pvc" href="https://wa.me/923265961441?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20order%20a%20PVC%20Cotton%20top%20cover%20for%20my%20Tucson%2C%20Vezel%20%28Rs%205%2C600%29.%20My%20car%20model/year%20is%3A%20" target="_blank" rel="noopener" aria-label="Order PVC Cotton cover for Tucson, Vezel, Rs 5,600">Rs 5,600</a></div>
+          </div>
+          <div class="pl-row" role="row">
+            <div class="pl-car" role="cell">Sportage</div>
+            <div class="pl-cell" role="cell"><span class="pl-m">Parachute</span><a class="pl-price" href="https://wa.me/923265961441?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20order%20a%20Parachute%20top%20cover%20for%20my%20Sportage%20%28Rs%203%2C200%29.%20My%20car%20model/year%20is%3A%20" target="_blank" rel="noopener" aria-label="Order Parachute cover for Sportage, Rs 3,200">Rs 3,200</a></div>
+            <div class="pl-cell" role="cell"><span class="pl-m">PVC Cotton</span><a class="pl-price pl-pvc" href="https://wa.me/923265961441?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20order%20a%20PVC%20Cotton%20top%20cover%20for%20my%20Sportage%20%28Rs%205%2C600%29.%20My%20car%20model/year%20is%3A%20" target="_blank" rel="noopener" aria-label="Order PVC Cotton cover for Sportage, Rs 5,600">Rs 5,600</a></div>
+          </div>
+          <div class="pl-row" role="row">
+            <div class="pl-car" role="cell">Haval</div>
+            <div class="pl-cell" role="cell"><span class="pl-m">Parachute</span><a class="pl-price" href="https://wa.me/923265961441?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20order%20a%20Parachute%20top%20cover%20for%20my%20Haval%20%28Rs%203%2C200%29.%20My%20car%20model/year%20is%3A%20" target="_blank" rel="noopener" aria-label="Order Parachute cover for Haval, Rs 3,200">Rs 3,200</a></div>
+            <div class="pl-cell" role="cell"><span class="pl-m">PVC Cotton</span><a class="pl-price pl-pvc" href="https://wa.me/923265961441?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20order%20a%20PVC%20Cotton%20top%20cover%20for%20my%20Haval%20%28Rs%207%2C100%29.%20My%20car%20model/year%20is%3A%20" target="_blank" rel="noopener" aria-label="Order PVC Cotton cover for Haval, Rs 7,100">Rs 7,100</a></div>
+          </div>
+          <div class="pl-row" role="row">
+            <div class="pl-car" role="cell">Prado, Land Cruiser, Deepal</div>
+            <div class="pl-cell" role="cell"><span class="pl-m">Parachute</span><a class="pl-price" href="https://wa.me/923265961441?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20order%20a%20Parachute%20top%20cover%20for%20my%20Prado%2C%20Land%20Cruiser%2C%20Deepal%20%28Rs%205%2C000%29.%20My%20car%20model/year%20is%3A%20" target="_blank" rel="noopener" aria-label="Order Parachute cover for Prado, Land Cruiser, Deepal, Rs 5,000">Rs 5,000</a></div>
+            <div class="pl-cell" role="cell"><span class="pl-m">PVC Cotton</span><a class="pl-price pl-pvc" href="https://wa.me/923265961441?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20order%20a%20PVC%20Cotton%20top%20cover%20for%20my%20Prado%2C%20Land%20Cruiser%2C%20Deepal%20%28Rs%207%2C500%29.%20My%20car%20model/year%20is%3A%20" target="_blank" rel="noopener" aria-label="Order PVC Cotton cover for Prado, Land Cruiser, Deepal, Rs 7,500">Rs 7,500</a></div>
+          </div>
+          <div class="pl-row" role="row">
+            <div class="pl-car" role="cell">Fortuner</div>
+            <div class="pl-cell" role="cell"><span class="pl-m">Parachute</span><a class="pl-price" href="https://wa.me/923265961441?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20order%20a%20Parachute%20top%20cover%20for%20my%20Fortuner%20%28Rs%205%2C000%29.%20My%20car%20model/year%20is%3A%20" target="_blank" rel="noopener" aria-label="Order Parachute cover for Fortuner, Rs 5,000">Rs 5,000</a></div>
+            <div class="pl-cell" role="cell"><span class="pl-m">PVC Cotton</span><a class="pl-price pl-pvc" href="https://wa.me/923265961441?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20order%20a%20PVC%20Cotton%20top%20cover%20for%20my%20Fortuner%20%28Rs%207%2C700%29.%20My%20car%20model/year%20is%3A%20" target="_blank" rel="noopener" aria-label="Order PVC Cotton cover for Fortuner, Rs 7,700">Rs 7,700</a></div>
+          </div>
+          <div class="pl-row" role="row">
+            <div class="pl-car" role="cell">Revo</div>
+            <div class="pl-cell" role="cell"><span class="pl-m">Parachute</span><a class="pl-price" href="https://wa.me/923265961441?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20order%20a%20Parachute%20top%20cover%20for%20my%20Revo%20%28Rs%205%2C000%29.%20My%20car%20model/year%20is%3A%20" target="_blank" rel="noopener" aria-label="Order Parachute cover for Revo, Rs 5,000">Rs 5,000</a></div>
+            <div class="pl-cell" role="cell"><span class="pl-m">PVC Cotton</span><a class="pl-price pl-pvc" href="https://wa.me/923265961441?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20order%20a%20PVC%20Cotton%20top%20cover%20for%20my%20Revo%20%28Rs%207%2C700%29.%20My%20car%20model/year%20is%3A%20" target="_blank" rel="noopener" aria-label="Order PVC Cotton cover for Revo, Rs 7,700">Rs 7,700</a></div>
+          </div>
+      </div>
+      <div class="pl-notes">
+        <div class="pl-note"><b>Inside Karachi:</b> Cash on Delivery · Delivery charges Rs 200</div>
+        <div class="pl-note"><b>Outside Karachi:</b> Advance payment, including delivery charges</div>
+      </div>
+      <p class="pl-foot">Car not in the list, or want a Microfiber cover? <a href="https://wa.me/923265961441?text=Assalam%20o%20Alaikum%2C%20I%20want%20the%20price%20of%20a%20car%20top%20cover.%20My%20car%20model%20is%3A%20" target="_blank" rel="noopener">Ask the price on WhatsApp</a></p>
     </div>
   </section>
 
@@ -189,7 +287,7 @@
     <div class="wrap">
       <p class="label">MATERIALS</p>
       <h2>Parachute, PVC Cotton &amp; Microfiber Car Top Covers</h2>
-      <p class="lead">All three covers are fully waterproof and dustproof, so no water or dust gets inside. Prices differ for every car, so send your car model on WhatsApp for the exact price.</p>
+      <p class="lead">All three covers are fully waterproof and dustproof, so no water or dust gets inside. See the <a href="#prices" style="color:var(--accent);font-weight:700">price list</a> for Parachute and PVC Cotton prices. For Microfiber, ask on WhatsApp.</p>
       <div class="grid">
         <article class="card size">
           <div class="ico" aria-hidden="true">🪂</div>
@@ -312,7 +410,7 @@
       <h2>Car Top Cover Questions</h2>
       <p class="lead">Common questions from our customers.</p>
       <div class="faq">
-        <details><summary>What is the price of a car top cover in Pakistan?</summary><p>The price depends on your car model and the material you choose: Parachute, PVC Cotton or Microfiber. Send your car model on WhatsApp at 0326-5961441 and we will tell you the exact price.</p></details>
+        <details><summary>What is the price of a car top cover in Pakistan?</summary><p>Parachute covers start from Rs 2,800 and PVC Cotton covers from Rs 3,500. The price depends on your car model and the material. See the full price list on this page, or send your car model on WhatsApp at 0326-5961441.</p></details>
         <details><summary>Which car top cover is best: Parachute, PVC Cotton or Microfiber?</summary><p>All three are fully waterproof and dustproof, so no water or dust gets inside. Parachute is light and easy to carry, PVC Cotton has a PVC outer layer with soft cotton inside, and Microfiber has a premium soft feel. Choose by your budget and preference.</p></details>
         <details><summary>Do you deliver all over Pakistan?</summary><p>Yes, we deliver to every city in Pakistan. Inside Karachi you can pay Cash on Delivery. For orders outside Karachi, the full payment for the cover is required in advance before dispatch, through JazzCash, Easypaisa or bank transfer. We share payment details on WhatsApp.</p></details>
         <details><summary>Is the car top cover waterproof?</summary><p>Yes. The cover protects against rain and car washes, and it also blocks sun, UV rays and dust.</p></details>
