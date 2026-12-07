@@ -8,7 +8,7 @@
 
   function render(list) {
     if (!list.length) {
-      box.innerHTML = '<div class="rv-empty">Abhi reviews aa rahe hain. 🙏 Aap ne hum se cover liya hai? Neeche apna review likh kar sab se pehle share karein!</div>';
+      box.innerHTML = '<div class="rv-empty">No reviews yet. Bought a cover from us? Be the first to share your experience below! 🙏</div>';
       return;
     }
     var total = 0;
@@ -41,7 +41,7 @@
   form.onsubmit = function (e) {
     e.preventDefault();
     var f = form.elements;
-    btn.disabled = true; btn.textContent = "Bheja ja raha hai...";
+    btn.disabled = true; btn.textContent = "Sending...";
     fetch("/api/reviews", {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -49,10 +49,10 @@
     })
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (res) {
-        if (res.ok) { form.reset(); picked = 5; paint(); say("Shukriya! 🙏 Aap ka review mil gaya hai, check hone ke baad website par nazar aayega.", true); }
-        else say(res.d.error || "Review nahi bheja ja saka, dobara koshish karein.", false);
+        if (res.ok) { form.reset(); picked = 5; paint(); say("Thank you for your review! 🙏", true); }
+        else say(res.d.error || "Could not send your review. Please try again.", false);
       })
-      .catch(function () { say("Internet ka masla lag raha hai, dobara koshish karein.", false); })
+      .catch(function () { say("Connection problem. Please try again.", false); })
       .then(function () { btn.disabled = false; btn.textContent = "Submit Review"; });
   };
 })();
