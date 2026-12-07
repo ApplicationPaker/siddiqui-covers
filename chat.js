@@ -54,13 +54,13 @@
 
   var css = "\
 #scw-btn{position:fixed;right:18px;bottom:80px;z-index:9999;width:60px;height:60px;border-radius:50%;border:0;cursor:pointer;background:#f59e0b;color:#0f172a;box-shadow:0 8px 24px rgba(0,0,0,.35);display:grid;place-items:center;transition:transform .15s}\
-#scw-btn:hover{transform:scale(1.06)}#scw-btn svg{width:30px;height:30px}\
+#scw-btn:hover{transform:scale(1.06)}#scw-btn svg{width:36px;height:36px}\
 #scw-dot{position:absolute;top:4px;right:4px;width:14px;height:14px;border-radius:50%;background:#ef4444;border:2px solid #0f172a}\
 .float-wa{bottom:152px !important}\
 #scw-box{position:fixed;right:18px;bottom:152px;z-index:10000;width:min(370px,calc(100vw - 24px));height:min(520px,calc(100vh - 180px));background:#0f172a;border:1px solid #24314f;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.5);display:none;flex-direction:column;overflow:hidden;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#e5e7eb}\
 #scw-box.open{display:flex}\
 #scw-head{background:#16223d;padding:14px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #24314f}\
-#scw-head .av{width:38px;height:38px;border-radius:10px;background:#f59e0b;color:#0f172a;font-weight:900;display:grid;place-items:center;font-size:20px}\
+#scw-head .av{width:40px;height:40px;border-radius:12px;background:#f59e0b;color:#0f172a;display:grid;place-items:center}#scw-head .av svg{width:28px;height:28px}\
 #scw-head b{display:block;font-size:15px}#scw-head small{color:#22c55e;font-size:12px}\
 #scw-x{margin-left:auto;background:none;border:0;color:#9ca3af;font-size:26px;cursor:pointer;line-height:1}\
 #scw-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}\
@@ -79,11 +79,11 @@
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
   var btn = document.createElement("button");
-  btn.id = "scw-btn"; btn.setAttribute("aria-label", "Chat with us");
-  btn.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 1-2zm3 6v2h2V9H7zm4 0v2h2V9h-2zm4 0v2h2V9h-2z"/></svg><span id="scw-dot"></span>';
+  btn.id = "scw-btn"; btn.setAttribute("aria-label", "Chat with our assistant"); btn.title = "Chat with our assistant";
+  btn.innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true"><line x1="32" y1="6" x2="32" y2="15" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="6" r="4.5" fill="currentColor"/><rect x="9" y="15" width="46" height="38" rx="13" fill="currentColor"/><rect x="3" y="28" width="6" height="13" rx="3" fill="currentColor"/><rect x="55" y="28" width="6" height="13" rx="3" fill="currentColor"/><circle cx="23" cy="32" r="6" fill="#f59e0b"/><circle cx="41" cy="32" r="6" fill="#f59e0b"/><circle cx="24.5" cy="30.5" r="2" fill="#fff"/><circle cx="42.5" cy="30.5" r="2" fill="#fff"/><path d="M23 43 Q32 49 41 43" stroke="#f59e0b" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg><span id="scw-dot"></span>';
   var box = document.createElement("div");
   box.id = "scw-box"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Siddiqui Covers chat");
-  box.innerHTML = '<div id="scw-head"><div class="av">S</div><div><b>Siddiqui Covers</b><small>● Online assistant</small></div><button id="scw-x" aria-label="Close chat">×</button></div>' +
+  box.innerHTML = '<div id="scw-head"><div class="av"><svg viewBox="0 0 64 64" aria-hidden="true"><line x1="32" y1="6" x2="32" y2="15" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="6" r="4.5" fill="currentColor"/><rect x="9" y="15" width="46" height="38" rx="13" fill="currentColor"/><rect x="3" y="28" width="6" height="13" rx="3" fill="currentColor"/><rect x="55" y="28" width="6" height="13" rx="3" fill="currentColor"/><circle cx="23" cy="32" r="6" fill="#16223d"/><circle cx="41" cy="32" r="6" fill="#16223d"/><circle cx="24.5" cy="30.5" r="2" fill="#f59e0b"/><circle cx="42.5" cy="30.5" r="2" fill="#f59e0b"/><path d="M23 43 Q32 49 41 43" stroke="#16223d" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg></div><div><b>Siddiqui Covers Assistant</b><small>● Online · replies instantly</small></div><button id="scw-x" aria-label="Close chat">×</button></div>' +
     '<div id="scw-log" aria-live="polite"></div><div id="scw-quick"></div>' +
     '<form id="scw-form"><input id="scw-in" placeholder="Apna sawal likhein..." autocomplete="off" aria-label="Type your question"><button id="scw-send" aria-label="Send">➤</button></form>';
   document.body.appendChild(btn); document.body.appendChild(box);
