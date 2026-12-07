@@ -23,10 +23,16 @@
     if (avg) avg.textContent = (total / Math.min(list.length, 30)).toFixed(1) + " ★ · " + list.length + " customer review" + (list.length > 1 ? "s" : "");
   }
 
-  fetch("/api/reviews", { cache: "no-store" })
-    .then(function (r) { return r.ok ? r.json() : { reviews: [] }; })
-    .then(function (d) { render(d.reviews || []); })
-    .catch(function () { render([]); });
+  // Reviews live on Netlify. Pages on other hosts (e.g. GitHub Pages) call the same API by its full address.
+  var API = /netlify\.app$/.test(location.hostname) ? "/api/reviews" : "https://siddiqui-covers.netlify.app/api/reviews";
+  // Shown if the API can't be reached.
+  var SAVED = [
+    { name: "Anwar Malik", city: "Karachi", car: "Civic", stars: 5, text: "Vip Quality and good service", createdAt: 1796607034721 }
+  ];
+  fetch(API, { cache: "no-store" })
+    .then(function (r) { return r.ok ? r.json() : { reviews: SAVED }; })
+    .then(function (d) { render(d.reviews && d.reviews.length ? d.reviews : SAVED); })
+    .catch(function () { render(SAVED); });
 
   var form = document.getElementById("rv-form");
   if (!form) return;
@@ -42,7 +48,7 @@
     e.preventDefault();
     var f = form.elements;
     btn.disabled = true; btn.textContent = "Sending...";
-    fetch("/api/reviews", {
+    fetch(API, {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ name: f.name.value, city: f.city.value, car: f.car.value, text: f.text.value, stars: picked, website: f.website.value })
@@ -52,7 +58,7 @@
         if (res.ok) { form.reset(); picked = 5; paint(); say("Thank you for your review!", true); }
         else say(res.d.error || "Could not send your review. Please try again.", false);
       })
-      .catch(function () { say("Connection problem. Please try again.", false); })
+      .catch(function () { say("Could not send your review right now. Please try again later.", false); })
       .then(function () { btn.disabled = false; btn.textContent = "Submit Review"; });
   };
 })();
