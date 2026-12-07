@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://siddiqui-covers.netlify.app/sitemap.xml

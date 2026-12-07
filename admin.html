@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Reviews Admin – Siddiqui Covers</title>
+<style>
+  :root{--bg:#0f172a;--card:#16223d;--text:#e5e7eb;--muted:#9ca3af;--accent:#f59e0b;--line:#24314f;--ok:#22c55e;--no:#ef4444}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);padding:20px;line-height:1.5}
+  .wrap{max-width:760px;margin:0 auto}
+  h1{font-size:24px;margin-bottom:4px}h2{font-size:18px;margin:28px 0 12px}
+  .muted{color:var(--muted);font-size:14px}
+  .login{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:18px}
+  input{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:12px;font-size:16px;margin:10px 0}
+  button{border:0;border-radius:10px;padding:10px 16px;font-weight:700;font-size:15px;cursor:pointer}
+  .go{background:var(--accent);color:var(--bg)}.ap{background:var(--ok);color:#05210f}.del{background:transparent;border:1px solid var(--no);color:var(--no)}
+  .rv{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+  .stars{color:var(--accent);font-size:18px;letter-spacing:2px}
+  .rv p{margin:6px 0}.act{display:flex;gap:8px;margin-top:10px}
+  .empty{color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:16px;text-align:center}
+  #err{color:var(--no);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>⭐ Reviews Admin</h1>
+  <p class="muted">Siddiqui Covers · Naye reviews approve karein ya delete karein.</p>
+
+  <div class="login" id="login">
+    <label for="key">Admin key</label>
+    <input id="key" type="password" autocomplete="current-password" placeholder="Netlify mein rakha hua ADMIN_KEY">
+    <button class="go" id="enter">Open</button>
+    <p id="err"></p>
+  </div>
+
+  <div id="panel" hidden>
+    <h2>🕒 Approval ke intezar mein</h2><div id="pending"></div>
+    <h2>✅ Website par lage hue</h2><div id="approved"></div>
+  </div>
+</div>
+<script>
+(function(){
+  var KEY = sessionStorage.getItem("sc_admin") || "";
+  function esc(s){var d=document.createElement("div");d.textContent=s==null?"":String(s);return d.innerHTML}
+  function stars(n){var s="";for(var i=1;i<=5;i++)s+=i<=n?"★":"☆";return s}
+  function api(path, opts){opts=opts||{};opts.headers=Object.assign({"x-admin-key":KEY,"content-type":"application/json"},opts.headers||{});return fetch(path,opts).then(function(r){return r.json().then(function(d){if(!r.ok)throw d;return d})})}
+  function card(r, pending){
+    return '<div class="rv"><div class="stars">'+stars(r.stars)+'</div><p>"'+esc(r.text)+'"</p><p class="muted"><b>'+esc(r.name)+'</b> · '+esc(r.city)+(r.car?' · '+esc(r.car):'')+' · '+new Date(r.createdAt).toLocaleString()+'</p>'+
+      '<div class="act">'+(pending?'<button class="ap" data-a="approve" data-id="'+r.id+'">Approve</button>':'')+'<button class="del" data-a="delete" data-id="'+r.id+'">Delete</button></div></div>';
+  }
+  function load(){
+    api("/api/reviews?pending=1").then(function(d){
+      document.getElementById("login").hidden=true;document.getElementById("panel").hidden=false;
+      document.getElementById("pending").innerHTML=d.pending.length?d.pending.map(function(r){return card(r,true)}).join(""):'<div class="empty">Koi naya review nahi.</div>';
+      document.getElementById("approved").innerHTML=d.approved.length?d.approved.map(function(r){return card(r,false)}).join(""):'<div class="empty">Abhi koi review website par nahi.</div>';
+    }).catch(function(){sessionStorage.removeItem("sc_admin");document.getElementById("err").textContent="Key ghalat hai, ya Netlify mein ADMIN_KEY set nahi."});
+  }
+  document.getElementById("enter").onclick=function(){KEY=document.getElementById("key").value.trim();sessionStorage.setItem("sc_admin",KEY);load()};
+  document.getElementById("key").onkeydown=function(e){if(e.key==="Enter")document.getElementById("enter").click()};
+  document.addEventListener("click",function(e){
+    var b=e.target.closest("button[data-a]");if(!b)return;
+    if(b.dataset.a==="delete"&&!window.confirm)return;
+    b.disabled=true;
+    api("/api/reviews?action="+b.dataset.a,{method:"POST",body:JSON.stringify({id:b.dataset.id})}).then(load).catch(function(){b.disabled=false});
+  });
+  if(KEY)load();
+})();
+</script>
+</body>
+</html>
