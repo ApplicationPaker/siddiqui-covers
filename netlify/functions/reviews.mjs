@@ -69,12 +69,12 @@ export default async (req) => {
     text: clean(body.text, 600),
     createdAt: Date.now(),
   };
-  if (r.name.length < 2 || r.city.length < 2 || r.text.length < 5) return json({ error: "Naam, shehar aur review likhna zaroori hai." }, 400);
+  if (r.name.length < 2 || r.city.length < 2 || r.text.length < 5) return json({ error: "Please enter your name, city and review." }, 400);
   const lower = (r.name + " " + r.city + " " + r.car + " " + r.text).toLowerCase();
-  if (BAD.some((w) => lower.includes(w))) return json({ error: "Review mein links ya ghalat alfaaz allowed nahi." }, 400);
+  if (BAD.some((w) => lower.includes(w))) return json({ error: "Links or inappropriate words are not allowed." }, 400);
 
   const pending = await readList(store, "pending");
-  if (pending.length >= 200) return json({ error: "Abhi bohat reviews pending hain, baad mein koshish karein." }, 429);
+  if (pending.length >= 200) return json({ error: "Too many reviews right now. Please try again later." }, 429);
   await store.setJSON("pending", [r, ...pending]);
   return json({ ok: true });
 };
