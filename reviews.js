@@ -8,7 +8,7 @@
 
   function render(list) {
     if (!list.length) {
-      box.innerHTML = '<div class="rv-empty">No reviews yet. Bought a cover from us? Be the first to share your experience below! 🙏</div>';
+      box.innerHTML = '<div class="rv-empty">No reviews yet. Bought a cover from us? Be the first to share your experience below!</div>';
       return;
     }
     var total = 0;
@@ -49,7 +49,7 @@
     })
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (res) {
-        if (res.ok) { form.reset(); picked = 5; paint(); say("Thank you for your review! 🙏", true); }
+        if (res.ok) { form.reset(); picked = 5; paint(); say("Thank you for your review!", true); }
         else say(res.d.error || "Could not send your review. Please try again.", false);
       })
       .catch(function () { say("Connection problem. Please try again.", false); })
