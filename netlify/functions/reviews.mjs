@@ -7,10 +7,18 @@
 // The admin key is read from the ADMIN_KEY environment variable set in Netlify.
 import { getStore } from "@netlify/blobs";
 
+// The public site may also be served from GitHub Pages, so allow those pages to read and submit reviews.
+// Admin actions still need the x-admin-key header, which is not allowed cross-origin.
+const ALLOWED_ORIGINS = ["https://applicationpaker.github.io", "https://siddiqui-covers.netlify.app"];
+let corsOrigin = "";
+const cors = () =>
+  corsOrigin
+    ? { "access-control-allow-origin": corsOrigin, "access-control-allow-methods": "GET, POST, OPTIONS", "access-control-allow-headers": "content-type", vary: "Origin" }
+    : {};
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), {
     status,
-    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...cors() },
   });
 
 const BAD = ["gaali", "chutiya", "harami", "bhenchod", "behenchod", "madarchod", "kutta", "kamina", "fuck", "shit", "bitch", "http://", "https://", "www."];
@@ -22,6 +30,9 @@ async function readList(store, key) {
 }
 
 export default async (req) => {
+  const origin = req.headers.get("origin") || "";
+  corsOrigin = ALLOWED_ORIGINS.includes(origin) ? origin : "";
+  if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors() });
   const store = getStore("reviews");
   const url = new URL(req.url);
   const action = url.searchParams.get("action");
